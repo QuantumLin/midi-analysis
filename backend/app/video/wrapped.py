@@ -10,16 +10,13 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from app.analysis.achievements import Achievement, find_achievements
-from app.analysis.boss_fight import BossFight, find_boss_fight
 from app.analysis.chords import ChordSegment, detect_chords
 from app.analysis.key import KeyAnalysis, detect_keys
 from app.analysis.note_rate import NoteRateSummary, note_rate, summarize
 from app.midi.models import MidiData
 from app.midi.pitch import pitch_name
-from app.video.labels import BOSS_NAMES, Language, display_accidentals, key_name
+from app.video.labels import Language, display_accidentals, key_name
 
-MAX_CARDS = 7
 FACTS_FPS = 20  # resolution of the note-rate curve
 
 
@@ -30,8 +27,6 @@ class SongFacts:
     chord_names: list[str]  # spelled for the key, per chord
     keys: KeyAnalysis
     rate: NoteRateSummary
-    boss: BossFight | None
-    achievements: list[Achievement]
 
 
 def collect_facts(midi: MidiData) -> SongFacts:
@@ -43,8 +38,6 @@ def collect_facts(midi: MidiData) -> SongFacts:
         chord_names=[c.chord.spelled(keys.prefer_flats_at(c.start)) for c in chords],
         keys=keys,
         rate=summarize(note_rate(midi), midi.duration, FACTS_FPS),
-        boss=find_boss_fight(midi),
-        achievements=find_achievements(midi),
     )
 
 
@@ -114,27 +107,12 @@ def _range(f: SongFacts, lang: Language) -> Card:
     return _de_en(lang, "Tonumfang", "Range"), span
 
 
-def _boss(f: SongFacts, lang: Language) -> Card:
-    if f.boss is None:
-        return None
-    difficulty = f"{f.boss.difficulty:.1f}".replace(".", "," if lang == "de" else ".")
-    return _de_en(lang, "Endgegner", "Final boss"), f"{BOSS_NAMES[f.boss.factor][lang]} · {difficulty}/10"
-
-
-def _achievements(f: SongFacts, lang: Language) -> Card:
-    if not f.achievements:
-        return None
-    return _de_en(lang, "Achievements", "Achievements"), str(len(f.achievements))
-
-
 CARDS: tuple[tuple[str, Callable[[SongFacts, Language], Card]], ...] = (
     ("notes", _notes),
     ("fastest", _fastest),
     ("favourite_chord", _favourite_chord),
     ("key", _key),
     ("range", _range),
-    ("boss", _boss),
-    ("achievements", _achievements),
 )
 
 
@@ -144,4 +122,4 @@ def wrapped_cards(facts: SongFacts, language: Language) -> list[WrappedCard]:
         built = build(facts, language)
         if built is not None:
             cards.append(WrappedCard(card_id, *built))
-    return cards[:MAX_CARDS]
+    return cards

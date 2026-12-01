@@ -78,16 +78,6 @@ class ProgressionOut(BaseModel):
     name: LocalizedOut  # including the counter, e.g. "Die Pop-Formel ×2"
 
 
-class AchievementOut(BaseModel):
-    """A pop-up shown from `time` to `end` (already scheduled so pop-ups never overlap)."""
-
-    time: float
-    end: float
-    kind: str
-    title: LocalizedOut
-    detail: LocalizedOut
-
-
 class CirclePositionOut(BaseModel):
     """Major chords on the outer ring at their root, minor chords on the inner ring next to
     their relative major; index 0 = top (C / a), clockwise in fifths."""
@@ -95,33 +85,6 @@ class CirclePositionOut(BaseModel):
     ring: Literal["major", "minor"]
     index: int
     name: str  # "C", "F♯", "a", "b♭"
-
-
-class BossOut(BaseModel):
-    """The hardest passage as "final boss"; every note in it is a hit."""
-
-    start: float
-    end: float
-    factor: str  # what makes it hard: "speed", "leaps", "chords"
-    name: LocalizedOut  # "Notensturm" / "Note Storm"
-    difficulty: float  # 0-10
-    hits: list[float]  # note start times in the passage
-
-
-class BingoFieldOut(BaseModel):
-    id: str
-    label: LocalizedOut
-    time: float | None  # when it was ticked; None = never
-
-
-class BingoLineOut(BaseModel):
-    cells: list[int]  # indices into fields (row by row)
-    time: float
-
-
-class BingoOut(BaseModel):
-    fields: list[BingoFieldOut]  # 3x3, row by row
-    lines: list[BingoLineOut]  # completed lines, in order
 
 
 class WrappedCardOut(BaseModel):
@@ -148,9 +111,6 @@ class AnalysisResponse(BaseModel):
     keys: KeysOut
     note_rate: NoteRateOut
     progressions: list[ProgressionOut]
-    achievements: list[AchievementOut]
-    boss: BossOut | None  # None for pieces shorter than 10 s
-    bingo: BingoOut
     wrapped: list[WrappedCardOut]
     notes: NotesOut
 

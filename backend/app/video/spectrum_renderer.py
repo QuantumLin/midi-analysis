@@ -18,7 +18,8 @@ from app.video.options import SpectrumStyle
 
 GRID_FREQUENCIES = (20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000)
 GRID_DB_STEP = 12
-BAR_COUNT = 72
+BAR_COUNT = 40
+BAR_WIDTH_RATIO = 0.4
 GRID_COLOR = (255, 255, 255)
 GRID_LINE_ALPHA = 0.16
 GRID_LABEL_ALPHA = 0.7
@@ -114,7 +115,7 @@ class SpectrumRenderer:
         normalized = np.clip((levels - MIN_DB) / (MAX_DB - MIN_DB), 0, 1)
 
         spacing = (self.right - self.left) / BAR_COUNT
-        half_width = max(1.0, spacing * 0.18) / 2
+        half_width = max(1.0, spacing * BAR_WIDTH_RATIO) / 2
         center_y = (self.top + self.bottom) / 2
         columns = np.arange(self.left, self.right, dtype=np.float32) + 0.5
         alpha = np.zeros((self.rows.shape[0], self.right - self.left), dtype=np.float32)
@@ -123,11 +124,13 @@ class SpectrumRenderer:
             center_x = self.left + (index + 0.5) * spacing
             first = max(0, int(np.floor(center_x - half_width - 0.5)) - self.left)
             last = min(len(columns), int(np.ceil(center_x + half_width + 0.5)) - self.left)
-            horizontal = np.clip(half_width + 0.5 - np.abs(columns[first:last] - center_x), 0, 1)
+            horizontal_distance = np.abs(columns[first:last] - center_x)
             half_length = value * (self.bottom - self.top) / 2
-            vertical = np.clip(half_length + 0.5 - np.abs(self.rows[:, 0] - center_y), 0, 1)
+            vertical_distance = np.maximum(np.abs(self.rows[:, 0] - center_y) - half_length, 0)
+            distance = np.sqrt(vertical_distance[:, None] ** 2 + horizontal_distance[None, :] ** 2)
+            coverage = np.clip(half_width + 0.5 - distance, 0, 1)
             region = alpha[:, first:last]
-            np.maximum(region, vertical[:, None] * horizontal[None, :], out=region)
+            np.maximum(region, coverage, out=region)
 
         return alpha
 

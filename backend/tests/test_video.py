@@ -15,7 +15,7 @@ from app.midi.parser import parse_midi
 from app.video.chord_renderer import ChordRenderer
 from app.video.options import VideoOptions
 from app.video.render import _scale_frame, chord_at, render_video
-from app.video.spectrum_renderer import SpectrumRenderer
+from app.video.spectrum_renderer import BAR_COUNT, BAR_WIDTH_RATIO, SpectrumRenderer
 from tests.midi_factory import build_midi, chord_events
 
 WIDTH, HEIGHT = 320, 180
@@ -94,17 +94,24 @@ def test_spectrum_frame_draws_peak_where_the_note_is():
 
 
 def test_centered_spectrum_bars_are_separated_and_share_a_midpoint():
+    width, height = 640, 360
     frequencies = log_frequencies(512)
     levels = np.full(512, -3.0)
-    renderer = SpectrumRenderer(WIDTH, HEIGHT, WHITE, show_grid=False, display_style="centered_bars")
-    image = as_image(renderer.render(levels, frequencies))
+    renderer = SpectrumRenderer(width, height, WHITE, show_grid=False, display_style="centered_bars")
+    image = np.frombuffer(renderer.render(levels, frequencies), dtype=np.uint8).reshape(height, width, 4)
     alpha = image[..., 3]
     center_y = round((renderer.top + renderer.bottom) / 2 - 0.5)
 
     occupied_columns = np.flatnonzero(alpha[center_y] > 0)
-    assert 72 <= len(occupied_columns) < WIDTH // 2
+    assert BAR_COUNT * 4 <= len(occupied_columns) < width
     assert alpha[center_y - 20].sum() == alpha[center_y + 20].sum()
     assert alpha[:, 0].sum() == 0
+
+    spacing = (renderer.right - renderer.left) / BAR_COUNT
+    half_length = (renderer.bottom - renderer.top) * (69 / 72) / 2
+    half_width = spacing * BAR_WIDTH_RATIO / 2
+    tip_y = int(round((renderer.top + renderer.bottom) / 2 - half_length - half_width * 0.6 - 0.5))
+    assert alpha[tip_y].sum() < alpha[center_y].sum()
 
 
 def test_video_options_validate_spectrum_style():
@@ -151,7 +158,7 @@ def probe(path) -> dict:
     return json.loads(output)["streams"][0]
 
 
-@pytest.mark.parametrize("kind", ["spectrum", "chords", "key", "note_rate", "heatmap", "harmony", "achievements", "boss", "circle", "bingo"])
+@pytest.mark.parametrize("kind", ["spectrum", "chords", "key", "note_rate", "heatmap", "harmony", "circle"])
 def test_render_prores_with_alpha(tmp_path, kind):
     midi = parse_midi(build_midi(chord_events([60, 64, 67], 0, 2)))  # 1 s
     options = VideoOptions.create(kind, "prores", WIDTH, HEIGHT, 24, "#ffffff", True)
@@ -183,7 +190,7 @@ def test_render_wrapped_has_its_own_length(tmp_path):
     assert progress[-1] == 1.0
 
 
-@pytest.mark.parametrize("kind", ["chords", "key", "note_rate", "harmony", "circle", "bingo"])
+@pytest.mark.parametrize("kind", ["chords", "key", "note_rate", "harmony", "circle"])
 def test_frame_can_be_switched_off(kind):
     """Without the frame the glass panel and border disappear, the glowing content stays."""
     from app.video.render import _FRAME_SOURCES

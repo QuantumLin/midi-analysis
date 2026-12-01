@@ -10,9 +10,6 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from app.analysis.achievements import find_achievements
-from app.analysis.bingo import BingoContext, play_bingo
-from app.analysis.boss_fight import find_boss_fight
 from app.analysis.chords import ChordSegment, detect_chords
 from app.analysis.circle_of_fifths import circle_path
 from app.analysis.harmony import analyze_harmony
@@ -21,9 +18,6 @@ from app.analysis.keyboard_activity import KeyboardActivity
 from app.analysis.note_rate import note_rate, summarize
 from app.analysis.spectrum import compute_spectrum
 from app.midi.models import MidiData
-from app.video.achievement_renderer import AchievementRenderer
-from app.video.bingo_renderer import BingoRenderer
-from app.video.boss_renderer import BossRenderer
 from app.video.chord_renderer import ChordRenderer
 from app.video.circle_renderer import CircleRenderer
 from app.video.encoder import VideoEncoder
@@ -232,22 +226,6 @@ def _harmony_frames(midi: MidiData, options: VideoOptions):
     yield from _render_states(states, renderer.render_state)
 
 
-def _achievement_frames(midi: MidiData, options: VideoOptions):
-    renderer = AchievementRenderer(
-        options.width, options.height, options.color, options.language, find_achievements(midi)
-    )
-    _apply_frame(renderer, options)
-    states = [renderer.state(i / options.fps) for i in range(_frame_count(midi, options.fps))]
-    yield from _render_states(states, renderer.render_state)
-
-
-def _boss_frames(midi: MidiData, options: VideoOptions):
-    renderer = BossRenderer(options.width, options.height, options.color, options.language, find_boss_fight(midi))
-    _apply_frame(renderer, options)
-    states = [renderer.state(i / options.fps) for i in range(_frame_count(midi, options.fps))]
-    yield from _render_states(states, renderer.render_state)
-
-
 def _circle_frames(midi: MidiData, options: VideoOptions):
     chords = detect_chords(midi)
     keys = detect_keys(midi)
@@ -263,17 +241,6 @@ def _circle_frames(midi: MidiData, options: VideoOptions):
         return renderer.state(index_of[id(chord)] if chord else None, time)
 
     states = [state(i) for i in range(_frame_count(midi, options.fps))]
-    yield from _render_states(states, renderer.render_state)
-
-
-def _bingo_frames(midi: MidiData, options: VideoOptions):
-    chords = detect_chords(midi)
-    keys = detect_keys(midi)
-    harmony = analyze_harmony(chords, keys)
-    card = play_bingo(BingoContext(midi, chords, keys, harmony.progressions))
-    renderer = BingoRenderer(options.width, options.height, options.color, options.language, card)
-    _apply_frame(renderer, options)
-    states = [renderer.state(i / options.fps) for i in range(_frame_count(midi, options.fps))]
     yield from _render_states(states, renderer.render_state)
 
 
@@ -306,9 +273,6 @@ _FRAME_SOURCES = {
     "note_rate": _note_rate_frames,
     "heatmap": _heatmap_frames,
     "harmony": _harmony_frames,
-    "achievements": _achievement_frames,
-    "boss": _boss_frames,
     "circle": _circle_frames,
-    "bingo": _bingo_frames,
     "wrapped": _wrapped_frames,
 }

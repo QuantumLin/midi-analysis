@@ -17,7 +17,7 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
 | Leuchten | Dezent, Normal oder Stark: wie weit der Glow um Text, Pegel und Rahmen strahlt |
 | Overlay-Größe | 25–100 %, Standard 50 % |
 
-- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 11 Videos nacheinander.
+- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 8 Videos nacheinander.
 - **Rendern:** Es läuft im Hintergrund mit Fortschrittsanzeige. Fertige Dateien werden nach 60 Minuten gelöscht (einstellbar, siehe [Entwicklung](development.md#konfiguration)).
 
 ## Gestaltung
@@ -27,9 +27,7 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
   - **Akkordwechsel:** Das Akkord- und das Stufenfeld blitzen kurz auf.
   - **Noten/s:** Ein LED-Pegel zeigt die aktuelle Geschwindigkeit relativ zum Höchstwert des Stücks.
   - **Rekord, Modulation, Akkordfolge:** Das Feld leuchtet 2–4 s lang stärker.
-  - **Achievements:** Das Pop-up springt mit einem kurzen Aufblitzen ins Bild, bleibt 3 s stehen und blendet aus. Dazwischen ist das Video leer.
-  - **Endgegner:** Erscheint 3 s vor der schweren Stelle mit blinkender Warnung und verschwindet 3 s nach „Besiegt!“. Sonst ist das Video leer.
-  - **Quintenzirkel und Bingo:** Immer sichtbar. Ein neuer Akkord bzw. ein neu abgehaktes Feld blitzt auf, „Bingo!“ leuchtet 3 s lang.
+  - **Quintenzirkel:** Immer sichtbar. Ein neuer Akkord blitzt auf.
 - **Song Wrapped:** Das einzige Video, das nicht so lang ist wie das Stück: Titel, dann eine Karte pro Sekunde, 4 s Standbild, Ausblenden.
 - **Akkord bei Pausen:** Bei kurzen Pausen bleibt der letzte Akkord stehen, nach 2 s Stille verschwindet er.
 - **Platzierung:** Alle Overlays liegen mittig im Bild, der Heatmap-Balken ist 90 % so breit wie das Bild. In Resolve lassen sie sich frei verschieben und skalieren.
@@ -43,8 +41,7 @@ Für ein 77-s-Stück in 1080p30 als ProRes:
 | Spektrum | ca. 55 s | ca. 0,9 GB |
 | Heatmap | ca. 50 s | ca. 0,4 GB |
 | Noten/s, Tonart, Akkord, Stufe | je ca. 50 s | je 0,25–0,4 GB |
-| Achievements, Endgegner | je ca. 45 s | je ca. 0,15 GB |
-| Quintenzirkel, Bingo | je ca. 50 s | je ca. 0,8 GB |
+| Quintenzirkel | ca. 50 s | ca. 0,8 GB |
 | Song Wrapped (ca. 13 s Clip) | ca. 10 s | ca. 0,2 GB |
 
 ## In DaVinci Resolve

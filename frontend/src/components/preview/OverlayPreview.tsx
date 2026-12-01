@@ -5,14 +5,13 @@ import type { AnalysisResult, VideoKind, VideoSettings } from "../../types/analy
 import { chordAt } from "../../utils/chords";
 import { fontFamily, glowFactor, overlayDesign, overlayStyle } from "../../utils/style";
 import { displayAccidentals } from "../../utils/labels";
-import { bingoAt, bossAt, circleAt } from "../../utils/games";
-import { achievementAt, chainBefore, progressionAt } from "../../utils/harmony";
+import { circleAt } from "../../utils/games";
+import { chainBefore, progressionAt } from "../../utils/harmony";
 import { formatTime } from "../../utils/format";
 import { keySegmentAt, noteRateAt, runningMax } from "../../utils/stats";
-import { BingoBoard, BossField, CircleOfFifths } from "./GameFields";
+import { CircleOfFifths } from "./GameFields";
 import HeatBar from "./HeatBar";
 import {
-  AchievementToast,
   ChordField,
   HarmonyField,
   KeyField,
@@ -35,10 +34,7 @@ const PREVIEW_FEATURES: { kind: VideoKind; label: string }[] = [
   { kind: "key", label: "Key" },
   { kind: "chords", label: "Chord" },
   { kind: "harmony", label: "Degrees" },
-  { kind: "boss", label: "Final boss" },
   { kind: "circle", label: "Circle of fifths" },
-  { kind: "bingo", label: "Bingo" },
-  { kind: "achievements", label: "Achievements" },
   { kind: "heatmap", label: "Key heatmap" },
   { kind: "wrapped", label: "Song Wrapped" },
 ];
@@ -70,25 +66,19 @@ export default function OverlayPreview({ result, settings, wrappedVisible, onWra
   const chord = chordAt(result.chords, time);
   const chordIndex = chord ? result.chords.indexOf(chord) : -1;
   const chordKey = chord ? (keySegmentAt(result.keys.segments, chord.start)?.segment.key ?? result.keys.overall) : null;
-  const achievement = achievementAt(result.achievements, time);
   const showFeature = (feature: OverlayFeature) => visibleFeatures.has(feature);
   const showTopFields =
     showFeature("note_rate") ||
     showFeature("key") ||
     showFeature("chords") ||
-    showFeature("harmony") ||
-    showFeature("boss");
-  const showGameFields = showFeature("circle") || showFeature("bingo");
-  const showSpectrumStage = showFeature("spectrum") || (showFeature("achievements") && achievement !== null);
+    showFeature("harmony");
+  const showCircle = showFeature("circle");
   const noteRateDesign = overlayDesign(settings, "note_rate");
   const keyDesign = overlayDesign(settings, "key");
   const chordDesign = overlayDesign(settings, "chords");
   const harmonyDesign = overlayDesign(settings, "harmony");
-  const bossDesign = overlayDesign(settings, "boss");
   const circleDesign = overlayDesign(settings, "circle");
-  const bingoDesign = overlayDesign(settings, "bingo");
   const spectrumDesign = overlayDesign(settings, "spectrum");
-  const achievementDesign = overlayDesign(settings, "achievements");
   const heatmapDesign = overlayDesign(settings, "heatmap");
 
   function onKeyDown(event: KeyboardEvent) {
@@ -163,14 +153,9 @@ export default function OverlayPreview({ result, settings, wrappedVisible, onWra
                 />
               </ScaledOverlay>
             )}
-            {showFeature("boss") && (
-              <ScaledOverlay kind="boss" settings={settings}>
-                <BossField boss={result.boss} state={bossAt(result.boss, time)} color={bossDesign.color} language={language} />
-              </ScaledOverlay>
-            )}
           </div>
         )}
-        {showGameFields && (
+        {showCircle && (
           <div className="player__fields">
             {showFeature("circle") && (
               <ScaledOverlay kind="circle" settings={settings}>
@@ -182,35 +167,21 @@ export default function OverlayPreview({ result, settings, wrappedVisible, onWra
                 />
               </ScaledOverlay>
             )}
-            {showFeature("bingo") && (
-              <ScaledOverlay kind="bingo" settings={settings}>
-                <BingoBoard bingo={result.bingo} state={bingoAt(result.bingo, time)} color={bingoDesign.color} language={language} />
-              </ScaledOverlay>
-            )}
           </div>
         )}
-        {showSpectrumStage && (
+        {showFeature("spectrum") && (
           <div className="player__stage">
-            {showFeature("spectrum") && (
-              <ScaledOverlay kind="spectrum" settings={settings}>
-                <SpectrumCanvas
-                  spectrum={result.spectrum}
-                  time={time}
-                  width={width}
-                  height={Math.round(Math.min(Math.max(width * 0.36, 200), 360))}
-                  color={spectrumDesign.color}
-                  showGrid={spectrumDesign.showGrid}
-                  displayStyle={spectrumDesign.spectrumStyle}
-                />
-              </ScaledOverlay>
-            )}
-            {showFeature("achievements") && achievement && (
-              <div className="player__popup">
-                <ScaledOverlay kind="achievements" settings={settings}>
-                  <AchievementToast state={achievement} color={achievementDesign.color} language={language} />
-                </ScaledOverlay>
-              </div>
-            )}
+            <ScaledOverlay kind="spectrum" settings={settings}>
+              <SpectrumCanvas
+                spectrum={result.spectrum}
+                time={time}
+                width={width}
+                height={Math.round(Math.min(Math.max(width * 0.36, 200), 360))}
+                color={spectrumDesign.color}
+                showGrid={spectrumDesign.showGrid}
+                displayStyle={spectrumDesign.spectrumStyle}
+              />
+            </ScaledOverlay>
           </div>
         )}
         {showFeature("heatmap") && (

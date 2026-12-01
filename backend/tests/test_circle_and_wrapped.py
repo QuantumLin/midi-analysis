@@ -3,7 +3,7 @@ import pytest
 from app.analysis.chords import ChordMatch, ChordSegment
 from app.analysis.circle_of_fifths import CirclePosition, circle_path, circle_position
 from app.midi.parser import parse_midi
-from app.video.wrapped import CARDS, MAX_CARDS, collect_facts, wrapped_cards
+from app.video.wrapped import CARDS, collect_facts, wrapped_cards
 from tests.midi_factory import build_midi, chord_events
 
 # --- circle of fifths --------------------------------------------------------------------------
@@ -53,14 +53,14 @@ def test_wrapped_cards_in_both_languages():
     assert de["favourite_chord"].value == "C (10×)"
     assert de["key"].value == "C-Dur" and en["key"].value == "C major"
     assert de["range"].value == "F2 – G4"
-    assert "boss" in de  # 20 s: long enough for a boss
-    assert len(de) <= MAX_CARDS
+    assert "boss" not in de and "achievements" not in de
+    assert len(de) <= len(CARDS)
 
 
 def test_cards_without_data_are_left_out():
     empty = collect_facts(parse_midi(build_midi(chord_events([60], 0, 1))))
     ids = [c.id for c in wrapped_cards(empty, "en")]
-    assert "notes" in ids and "boss" not in ids
+    assert "notes" in ids
 
 
 def test_every_card_has_a_unique_id():

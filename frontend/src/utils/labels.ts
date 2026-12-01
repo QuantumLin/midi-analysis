@@ -11,15 +11,7 @@ const TEXTS = {
   newRecord: { en: "New record" },
   degree: { en: "Degree" },
   inKey: { en: "in" },
-  achievement: { en: "Achievement unlocked" },
-  finalBoss: { en: "Final boss" },
-  bossWarning: { en: "Warning: boss ahead!" },
-  defeated: { en: "Defeated!" },
-  health: { en: "HP" },
-  difficulty: { en: "Difficulty" },
   circleOfFifths: { en: "Circle of fifths" },
-  bingoTitle: { en: "Keyboard bingo" },
-  bingo: { en: "Bingo!" },
   songWrapped: { en: "Song Wrapped" },
 } satisfies Record<string, Record<Language, string>>;
 
@@ -40,13 +32,3 @@ export function keyName(key: MusicalKey, language: Language): string {
   return `${tonic} ${key.mode}`;
 }
 
-/** "Bingo!" for the first completed line, then "2× Bingo!" ... */
-export function bingoBanner(lines: number, language: Language): string {
-  return lines <= 1 ? text("bingo", language) : `${lines}× ${text("bingo", language)}`;
-}
-
-/** Format a decimal value using a dot as the decimal separator. */
-export function decimal(value: number, language: Language): string {
-  const formatted = value.toFixed(1);
-  return formatted;
-}

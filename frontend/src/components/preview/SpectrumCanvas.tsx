@@ -15,7 +15,8 @@ interface Props {
 
 const GRID_HZ = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
 const GRID_DB_STEP = 12;
-const BAR_COUNT = 72;
+const BAR_COUNT = 40;
+const BAR_WIDTH_RATIO = 0.4;
 
 /** Spectrum analyzer frame, drawn like the exported video (backend/app/video/spectrum_renderer.py). */
 export default function SpectrumCanvas({ spectrum, time, width, height, color, showGrid, displayStyle }: Props) {
@@ -78,8 +79,8 @@ function draw(
     const centerY = (plot.top + plot.bottom) / 2;
     ctx.beginPath();
     ctx.strokeStyle = color;
-    ctx.lineWidth = Math.max(1, spacing * 0.18);
-    ctx.lineCap = "butt";
+    ctx.lineWidth = Math.max(1, spacing * BAR_WIDTH_RATIO);
+    ctx.lineCap = "round";
     for (let index = 0; index < BAR_COUNT; index++) {
       const position = ((index + 0.5) / BAR_COUNT) * (bins - 1);
       const bin = Math.min(Math.floor(position), bins - 2);
