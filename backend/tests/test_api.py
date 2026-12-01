@@ -34,14 +34,11 @@ def test_analysis_returns_analysis_data():
     assert body["chords"][1]["notes"] == ["G3", "B3", "D4", "F4"]
     assert all(c["numeral"] for c in body["chords"])  # numerals themselves: test_harmony.py
     assert body["progressions"] == []
-    assert body["achievements"] == []
-    assert body["boss"] is None  # 2 s: too short for a boss
-    assert len(body["bingo"]["fields"]) == 9 and body["bingo"]["fields"][0]["label"]["de"]
     assert body["wrapped"][0]["title"] == {"de": "Gespielte Noten", "en": "Notes played"}
     assert body["chords"][0]["circle"] == {"ring": "major", "index": 0, "name": "C"}
 
 
-def test_analysis_returns_progressions_and_achievements_in_both_languages():
+def test_analysis_returns_progressions_in_both_languages():
     events = []
     for k, chord in enumerate([[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]):  # C G Am F
         events += chord_events(chord, k * 2, 2)
@@ -50,9 +47,9 @@ def test_analysis_returns_progressions_and_achievements_in_both_languages():
 
     assert body["progressions"][0]["id"] == "pop"
     assert body["progressions"][0]["name"] == {"de": "Die Pop-Formel", "en": "The pop formula"}
-    chord = next(a for a in body["achievements"] if a["kind"] == "big_chord")
-    assert chord["title"] == {"de": "7-Finger-Akkord", "en": "7-finger chord"}
-    assert chord["end"] > chord["time"]
+    assert "achievements" not in body
+    assert "boss" not in body
+    assert "bingo" not in body
 
 
 def test_rejects_wrong_extension():

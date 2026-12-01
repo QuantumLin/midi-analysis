@@ -1,8 +1,6 @@
 """Texts shown in the videos, in German and English."""
 
-from app.analysis.achievements import Achievement
 from app.analysis.key import Key
-from app.midi.pitch import pitch_name
 from app.video.options import Language
 
 _TEXTS: dict[str, dict[Language, str]] = {
@@ -15,39 +13,8 @@ _TEXTS: dict[str, dict[Language, str]] = {
     "new_record": {"de": "Neuer Rekord", "en": "New record"},
     "degree": {"de": "Stufe", "en": "Degree"},
     "in_key": {"de": "in", "en": "in"},
-    "achievement": {"de": "Erfolg freigeschaltet", "en": "Achievement unlocked"},
-    "final_boss": {"de": "Endgegner", "en": "Final boss"},
-    "boss_warning": {"de": "Achtung: Boss naht!", "en": "Warning: boss ahead!"},
-    "defeated": {"de": "Besiegt!", "en": "Defeated!"},
-    "health": {"de": "HP", "en": "HP"},
-    "difficulty": {"de": "Schwierigkeit", "en": "Difficulty"},
     "circle_of_fifths": {"de": "Quintenzirkel", "en": "Circle of fifths"},
-    "bingo_title": {"de": "Tastatur-Bingo", "en": "Keyboard bingo"},
-    "bingo": {"de": "Bingo!", "en": "Bingo!"},
     "song_wrapped": {"de": "Song Wrapped", "en": "Song Wrapped"},
-}
-
-# Boss names by the difficulty factor that dominates the passage (app/analysis/boss_fight.py).
-BOSS_NAMES: dict[str, dict[Language, str]] = {
-    "speed": {"de": "Notensturm", "en": "Note Storm"},
-    "leaps": {"de": "Sprungriese", "en": "Leaping Giant"},
-    "chords": {"de": "Akkord-Koloss", "en": "Chord Colossus"},
-}
-
-# Bingo fields (app/analysis/bingo.py).
-BINGO_LABELS: dict[str, dict[Language, str]] = {
-    "free": {"de": "Frei", "en": "Free"},
-    "octave": {"de": "Oktave", "en": "Octave"},
-    "seventh_chord": {"de": "Septakkord", "en": "7th chord"},
-    "deep_bass": {"de": "Tiefer Bass", "en": "Deep bass"},
-    "high_notes": {"de": "Höhenflug", "en": "Sky high"},
-    "fast_run": {"de": "Blitzlauf", "en": "Fast run"},
-    "progression": {"de": "Akkordfolge", "en": "Progression"},
-    "pause": {"de": "Pause", "en": "Pause"},
-    "fortissimo": {"de": "Fortissimo", "en": "Fortissimo"},
-    "pianissimo": {"de": "Pianissimo", "en": "Pianissimo"},
-    "modulation": {"de": "Modulation", "en": "Key change"},
-    "big_chord": {"de": "6-Ton-Akkord", "en": "6-note chord"},
 }
 
 # Names of the known chord progressions (app/analysis/harmony.py).
@@ -96,56 +63,3 @@ def key_context(key: Key, language: Language) -> str:
     return f"{text('in_key', language)} {key_name(key, language)}"
 
 
-def _seconds(value: float, language: Language) -> str:
-    formatted = f"{value:.1f}"
-    return formatted.replace(".", ",") if language == "de" else formatted
-
-
-def achievement_texts(item: Achievement, language: Language) -> tuple[str, str]:
-    """(title, detail) of a pop-up."""
-    de = language == "de"
-    v = item.value
-    match item.kind:
-        case "big_chord":
-            if v > 10:
-                return ("Klangwand" if de else "Wall of sound"), (f"{v} Töne auf einmal" if de else f"{v} notes at once")
-            return (f"{v}-Finger-Akkord" if de else f"{v}-finger chord"), (
-                f"{v} Töne auf einmal" if de else f"{v} notes at once"
-            )
-        case "leap":
-            return ("Riesensprung" if de else "Giant leap"), (f"{v} Tasten weit" if de else f"{v} keys wide")
-        case "run":
-            seconds = _seconds(item.seconds, language)
-            return ("Blitzlauf" if de else "Lightning run"), (
-                f"{v} Noten in {seconds} s" if de else f"{v} notes in {seconds} s"
-            )
-        case "trill":
-            seconds = _seconds(item.seconds, language)
-            return ("Triller" if de else "Trill"), (f"{v} Anschläge in {seconds} s" if de else f"{v} strikes in {seconds} s")
-        case "fortissimo":
-            return "Fortissimo!", (f"Anschlagstärke {v} von 127" if de else f"Velocity {v} of 127")
-        case "low":
-            name = display_accidentals(pitch_name(v))
-            return ("Ganz unten" if de else "Rock bottom"), (f"Tiefe Taste {name}" if de else f"Deep key {name}")
-        case "high":
-            name = display_accidentals(pitch_name(v))
-            return ("Ganz oben" if de else "Sky high"), (f"Hohe Taste {name}" if de else f"High key {name}")
-        case "range":
-            span = f"{display_accidentals(pitch_name(item.low))} – {display_accidentals(pitch_name(item.high))}"
-            return (f"{v} Oktaven" if de else f"{v} octaves"), (f"Tonumfang {span}" if de else f"Range {span}")
-        case "milestone":
-            number = f"{v:,}".replace(",", "." if de else ",")
-            return (f"{number} Noten" if de else f"{number} notes"), ("gespielt" if de else "played")
-    raise ValueError(item.kind)
-
-
-def bingo_banner(lines: int, language: Language) -> str:
-    """'Bingo!' for the first completed line, then '2× Bingo!' ..."""
-    banner = text("bingo", language)
-    return banner if lines <= 1 else f"{lines}× {banner}"
-
-
-def decimal(value: float, language: Language) -> str:
-    """8.7 -> '8,7' in German."""
-    formatted = f"{value:.1f}"
-    return formatted.replace(".", ",") if language == "de" else formatted

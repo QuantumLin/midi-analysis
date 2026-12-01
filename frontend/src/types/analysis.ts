@@ -70,30 +70,6 @@ export interface Progression {
   name: Localized; // including the counter, e.g. "Die Pop-Formel ×2"
 }
 
-/** A pop-up shown from `time` to `end` (scheduled so pop-ups never overlap). */
-export interface Achievement {
-  time: number;
-  end: number;
-  kind: string;
-  title: Localized;
-  detail: Localized;
-}
-
-/** The hardest passage as "final boss"; every note in it is a hit. */
-export interface Boss {
-  start: number;
-  end: number;
-  factor: string; // "speed", "leaps", "chords"
-  name: Localized;
-  difficulty: number; // 0-10
-  hits: number[]; // note start times in the passage
-}
-
-export interface Bingo {
-  fields: { id: string; label: Localized; time: number | null }[]; // 3x3, row by row
-  lines: { cells: number[]; time: number }[]; // completed lines, in order
-}
-
 export interface WrappedCard {
   id: string;
   title: Localized;
@@ -117,14 +93,11 @@ export interface AnalysisResult {
   keys: Keys;
   note_rate: NoteRate;
   progressions: Progression[];
-  achievements: Achievement[];
-  boss: Boss | null; // null for pieces shorter than 10 s
-  bingo: Bingo;
   wrapped: WrappedCard[];
   notes: Notes;
 }
 
-export type VideoKind = "spectrum" | "chords" | "key" | "note_rate" | "heatmap" | "harmony" | "achievements" | "boss" | "circle" | "bingo" | "wrapped";
+export type VideoKind = "spectrum" | "chords" | "key" | "note_rate" | "heatmap" | "harmony" | "circle" | "wrapped";
 export type Language = "en";
 export type VideoFormat = "prores" | "png";
 export type FontId = "orbitron" | "montserrat" | "bebas" | "playfair" | "pixel" | "handwriting";

@@ -2,9 +2,6 @@
 
 import base64
 
-from app.analysis.achievements import find_achievements
-from app.analysis.bingo import BingoContext, play_bingo
-from app.analysis.boss_fight import find_boss_fight
 from app.analysis.chords import detect_chords
 from app.analysis.circle_of_fifths import circle_position
 from app.analysis.harmony import analyze_harmony
@@ -12,12 +9,7 @@ from app.analysis.key import Key, KeyAnalysis, detect_keys
 from app.analysis.note_rate import note_rate, summarize
 from app.analysis.spectrum import MAX_DB, MAX_HZ, MIN_DB, MIN_HZ, compute_spectrum, quantize
 from app.api.schemas import (
-    AchievementOut,
     AnalysisResponse,
-    BingoFieldOut,
-    BingoLineOut,
-    BingoOut,
-    BossOut,
     ChordOut,
     CirclePositionOut,
     KeyOut,
@@ -33,7 +25,7 @@ from app.api.schemas import (
 )
 from app.midi.parser import parse_midi
 from app.midi.pitch import pitch_class_name
-from app.video.labels import BINGO_LABELS, BOSS_NAMES, achievement_texts, progression_text
+from app.video.labels import progression_text
 from app.video.wrapped import SongFacts, wrapped_cards
 
 # The in-app preview needs far less resolution than the exported videos.
@@ -49,11 +41,8 @@ def analyze_midi(data: bytes, file_name: str) -> AnalysisResponse:
     harmony = analyze_harmony(chords, keys)
     rate = summarize(note_rate(midi), midi.duration, PREVIEW_FPS)
     levels = quantize(spectrum.levels_db)
-    achievements = find_achievements(midi)
-    boss = find_boss_fight(midi)
-    bingo = play_bingo(BingoContext(midi, chords, keys, harmony.progressions))
     chord_names = [c.chord.spelled(keys.prefer_flats_at(c.start)) for c in chords]
-    facts = SongFacts(midi, chords, chord_names, keys, rate, boss, achievements)
+    facts = SongFacts(midi, chords, chord_names, keys, rate)
     cards = {language: wrapped_cards(facts, language) for language in ("de", "en")}
 
     return AnalysisResponse(
@@ -96,37 +85,6 @@ def analyze_midi(data: bytes, file_name: str) -> AnalysisResponse:
             )
             for h in harmony.progressions
         ],
-        achievements=[
-            AchievementOut(
-                time=round(a.time, 3),
-                end=round(a.end, 3),
-                kind=a.kind,
-                title=_localized(lambda language: achievement_texts(a, language)[0]),
-                detail=_localized(lambda language: achievement_texts(a, language)[1]),
-            )
-            for a in achievements
-        ],
-        boss=BossOut(
-            start=round(boss.start, 3),
-            end=round(boss.end, 3),
-            factor=boss.factor,
-            name=_localized(lambda language: BOSS_NAMES[boss.factor][language]),
-            difficulty=boss.difficulty,
-            hits=[round(float(t), 3) for t in boss.hits],
-        )
-        if boss
-        else None,
-        bingo=BingoOut(
-            fields=[
-                BingoFieldOut(
-                    id=f.id,
-                    label=_localized(lambda language: BINGO_LABELS[f.id][language]),
-                    time=None if f.time is None else round(f.time, 3),
-                )
-                for f in bingo.fields
-            ],
-            lines=[BingoLineOut(cells=list(line.cells), time=round(line.time, 3)) for line in bingo.lines],
-        ),
         wrapped=[
             WrappedCardOut(
                 id=de.id,

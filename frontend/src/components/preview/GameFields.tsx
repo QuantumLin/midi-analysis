@@ -1,59 +1,14 @@
-// Boss fight, circle of fifths, bingo and Song Wrapped in the preview, styled like the
-// exported videos (backend/app/video/boss_renderer.py, circle_renderer.py, bingo_renderer.py,
-// wrapped_renderer.py).
+// Circle of fifths and Song Wrapped in the preview, styled like the exported videos.
 import type { CSSProperties } from "react";
-import type { Bingo, Boss, Language, WrappedCard } from "../../types/analysis";
-import type { BingoState, BossPhase, CircleState } from "../../utils/games";
+import type { Language, WrappedCard } from "../../types/analysis";
+import type { CircleState } from "../../utils/games";
 import { positionKey, samePosition } from "../../utils/games";
-import { bingoBanner, decimal, text } from "../../utils/labels";
+import { text } from "../../utils/labels";
 
-const HP_SEGMENTS = 30;
 const MAJOR = ["C", "G", "D", "A", "E", "B", "F♯", "D♭", "A♭", "E♭", "B♭", "F"];
 const MINOR = ["a", "e", "b", "f♯", "c♯", "g♯", "e♭", "b♭", "f", "c", "g", "d"];
 
 const neonStyle = (color: string) => ({ "--neon": color }) as CSSProperties;
-
-export function BossField({
-  boss,
-  state,
-  color,
-  language,
-}: {
-  boss: Boss | null;
-  state: { phase: BossPhase; health: number } | null; // null = boss not on screen
-  color: string;
-  language: Language;
-}) {
-  if (!boss) return null;
-  const phase = state?.phase ?? null;
-  const health = state?.health ?? 100;
-  const lit = Math.round((health / 100) * HP_SEGMENTS);
-  const details = `${text("health", language)} ${health} %  ·  ${text("difficulty", language)} ${decimal(boss.difficulty, language)}/10`;
-  return (
-    // Hidden in the video outside the fight; dimmed here so the other fields don't jump.
-    <div className={state ? undefined : "neon-idle"}>
-      <div
-        className={`neon-panel${phase && phase !== "fight" ? " neon-panel--boosted" : ""}`}
-        style={neonStyle(color)}
-      >
-        <span className={`neon-label${phase && phase !== "fight" ? " neon-label--accent" : ""}`}>
-          {text("finalBoss", language)}
-        </span>
-        <div key={phase ?? "idle"} className={phase ? "neon-flash" : undefined}>
-          <span className="neon-value">{phase === "defeated" ? text("defeated", language) : boss.name[language]}</span>
-          <div className="neon-meter neon-meter--hp" aria-label={`HP ${health} %`}>
-            {Array.from({ length: HP_SEGMENTS }, (_, i) => (
-              <span key={i} className={i < lit ? "neon-meter__on" : undefined} />
-            ))}
-          </div>
-          <span className={`neon-footer${phase === "warning" ? " neon-label--accent neon-blink" : ""}`}>
-            {phase === "warning" ? text("bossWarning", language) : details}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function CircleOfFifths({
   state,
@@ -111,44 +66,6 @@ export function CircleOfFifths({
           </text>
         )}
       </svg>
-    </div>
-  );
-}
-
-export function BingoBoard({
-  bingo,
-  state,
-  color,
-  language,
-}: {
-  bingo: Bingo;
-  state: BingoState;
-  color: string;
-  language: Language;
-}) {
-  const inLine = new Set(state.lines.flat());
-  return (
-    <div className={`neon-panel${state.banner ? " neon-panel--boosted" : ""}`} style={neonStyle(color)}>
-      <span className="neon-label">{text("bingoTitle", language)}</span>
-      <div className="bingo">
-        {bingo.fields.map((field, i) => (
-          <div
-            key={i}
-            className={`bingo__cell${state.ticked[i] ? " bingo__cell--ticked" : ""}${inLine.has(i) ? " bingo__cell--line" : ""}`}
-          >
-            {field.label[language]}
-          </div>
-        ))}
-      </div>
-      {state.banner ? (
-        <span key={state.banner} className="neon-value neon-flash bingo__banner">
-          {bingoBanner(state.banner, language)}
-        </span>
-      ) : (
-        <span className="neon-footer">
-          {state.ticked.filter(Boolean).length} / {state.ticked.length}
-        </span>
-      )}
     </div>
   );
 }

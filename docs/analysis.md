@@ -33,61 +33,13 @@ Jede angeschlagene Taste zählt, ein Vierklang also als vier Noten. Rekorde zäh
   - Schleifen wie die Pop-Formel werden auch erkannt, wenn sie mit einem anderen Akkord beginnen (vi–IV–I–V), und jede Wiederholung wird mitgezählt.
   - Kurze Durchgangsakkorde und sus-/Powerchords werden dabei übersprungen.
 
-## Achievements
-
-Sie werden allein aus den Noten erkannt:
-
-| Achievement | Auslöser |
-| --- | --- |
-| n-Finger-Akkord | mindestens 6 gleichzeitig angeschlagene Töne; der erste und jeder neue Rekord |
-| Riesensprung | ein Sprung über mindestens 2 Oktaven, ohne dass dazwischen eine Taste gehalten wird |
-| Blitzlauf | mindestens 10 schnelle Einzeltöne (≤ 0,12 s Abstand) in eine Richtung; der erste und jeder deutlich längere |
-| Triller | mindestens 8 schnelle Wechsel zwischen zwei benachbarten Tönen |
-| Fortissimo! | der erste sehr harte Anschlag (Velocity ≥ 112), nur wenn das Stück nicht durchgehend so laut ist |
-| Ganz unten / Ganz oben | der erste Ton bis E1 bzw. ab C7 |
-| n Oktaven | 5, 6 oder 7 Oktaven Tonumfang bisher |
-| n Noten | 500, 1.000, 2.000 … gespielte Noten |
-
-Pop-ups überlappen sich nie. Kommt eines, während ein anderes zu sehen ist, wartet es bis zu 4 s und entfällt sonst.
-
-## Endgegner
-
-- **Schwierigkeit:** Alle 0,5 s wird aus mehreren Faktoren ein Wert von 0 bis 10 berechnet, jeweils über die letzte Sekunde und über 2 s geglättet:
-
-  | Faktor | Gewicht | Maximal schwer bei | Boss-Name |
-  | --- | --- | --- | --- |
-  | Tempo | 50 % | 12 Anschlägen pro Sekunde (ein Akkord zählt einmal) | Notensturm |
-  | Sprünge | 25 % | 12 Halbtönen mittlerem Sprung zwischen Anschlägen | Sprungriese |
-  | Akkordgröße | 25 % | 8 gleichzeitig angeschlagenen Tönen | Akkord-Koloss |
-
-- **Boss:** Das 8-s-Fenster mit dem höchsten mittleren Wert. Der Faktor mit dem größten Anteil darin gibt dem Boss seinen Namen. Jede Note in der Passage ist ein Treffer, die HP sinken entsprechend. Stücke unter 10 s haben keinen Boss.
-- **Erweitern:** Einen weiteren Faktor in `FACTORS` (`backend/app/analysis/boss_fight.py`) eintragen und seinen Boss-Namen in `BOSS_NAMES` (`backend/app/video/labels.py`).
-
 ## Quintenzirkel
 
 Dur-Akkorde (auch Dominant- und Major-Septakkorde) liegen außen auf ihrem Grundton, Moll- und verminderte Akkorde innen neben ihrer Paralleltonart (a-Moll neben C-Dur). Die Leuchtspur verbindet die letzten sechs verschiedenen Positionen. Der „Fingerabdruck“ zeigt in vier Helligkeitsstufen, wie oft eine Position bisher vorkam, relativ zur häufigsten Position des Stücks.
 
-## Tastatur-Bingo
-
-- **Felder:** Jedes Feld hat einen eigenen Detektor, der den Zeitpunkt des ersten Auftretens liefert:
-
-  | Feld | Ereignis |
-  | --- | --- |
-  | Oktave | zwei Töne im Oktavabstand gleichzeitig angeschlagen |
-  | Septakkord | erster Septakkord (7, maj7, m7, dim7, m7b5 …) |
-  | Tiefer Bass / Höhenflug | erster Ton unter C2 bzw. ab C6 |
-  | Blitzlauf | 6 Einzeltöne in Folge, je höchstens 0,125 s auseinander |
-  | Akkordfolge | erste erkannte bekannte Akkordfolge |
-  | Pause | 1 s völlige Stille mitten im Stück |
-  | 6-Ton-Akkord | 6 verschiedene Töne gleichzeitig angeschlagen |
-  | Fortissimo / Pianissimo / Modulation | stehen bereit, sind aber nicht auf der Standardkarte |
-
-- **Karte:** Seltene Ereignisse liegen in den Ecken und in der Mitte, häufige an den Rändern. Jede Linie enthält so mindestens zwei seltene Ereignisse, und das erste Bingo kommt nicht schon in den ersten Sekunden.
-- **Erweitern:** Einen Detektor in `FIELDS` (`backend/app/analysis/bingo.py`) eintragen, seine Beschriftung in `BINGO_LABELS` (`backend/app/video/labels.py`) und ihn in `CARD` platzieren. Ein Feld `free` ist von Anfang an abgehakt.
-
 ## Song Wrapped
 
-Jede Karte ist eine kleine Funktion, die aus den Fakten des Stücks Titel und Wert in einer Sprache baut, oder nichts, wenn es dazu nichts zu sagen gibt (z. B. kein Boss bei sehr kurzen Stücken). Höchstens 7 Karten werden gezeigt. **Erweitern:** eine Funktion schreiben und in `CARDS` (`backend/app/video/wrapped.py`) eintragen; die Reihenfolge dort ist die Reihenfolge im Video.
+Jede Karte ist eine kleine Funktion, die aus den Fakten des Stücks Titel und Wert in einer Sprache baut, oder nichts, wenn es dazu nichts zu sagen gibt. **Erweitern:** eine Funktion schreiben und in `CARDS` (`backend/app/video/wrapped.py`) eintragen; die Reihenfolge dort ist die Reihenfolge im Video.
 
 ## Spektrum
 

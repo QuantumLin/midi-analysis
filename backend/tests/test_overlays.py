@@ -1,9 +1,6 @@
 import numpy as np
 import pytest
 
-from app.analysis.achievements import Achievement
-from app.analysis.bingo import BingoCard, BingoField, BingoLine
-from app.analysis.boss_fight import BossFight
 from app.analysis.circle_of_fifths import CirclePosition, CircleStep
 from app.analysis.chords import ChordMatch, ChordSegment
 from app.analysis.harmony import HarmonyAnalysis, ProgressionHit
@@ -11,9 +8,6 @@ from app.analysis.key import Key, KeyAnalysis, KeySegment
 from app.analysis.keyboard_activity import KEY_COUNT
 from app.analysis.note_rate import NoteRateRecord
 from app.video.fonts import display_font_has
-from app.video.achievement_renderer import AchievementRenderer
-from app.video.bingo_renderer import BingoRenderer
-from app.video.boss_renderer import BossRenderer
 from app.video.circle_renderer import CircleRenderer
 from app.video.harmony_renderer import HarmonyRenderer
 from app.video.heatmap_renderer import HeatmapRenderer
@@ -168,43 +162,6 @@ def test_harmony_suffix_is_raised():
     assert visible_rows(seventh) == visible_rows(plain)  # ... next to the numeral, not below it
 
 
-# --- achievements --------------------------------------------------------------------------
-
-
-def test_achievement_pops_in_stays_and_fades_out():
-    items = [Achievement(1.0, "big_chord", 8), Achievement(6.0, "milestone", 1000)]
-    renderer = AchievementRenderer(WIDTH, HEIGHT, ACCENT, "en", items)
-    assert renderer.state(0.5) is None and renderer.state(5.0) is None
-    assert renderer.render(0.5) == bytes(WIDTH * HEIGHT * 4)
-
-    appearing, shown, fading = (as_image(renderer.render(t)) for t in (1.05, 2.5, 1.0 + 3.1))
-    assert glow(appearing) < glow(shown)
-    assert glow(fading) < glow(shown)
-    assert (as_image(renderer.render(1.1))[..., 3] > 0).sum() < (shown[..., 3] > 0).sum()  # scaled down
-    assert renderer.state(6.5)[0] == 1  # second pop-up
-
-
-def test_achievement_panel_fits_the_longest_text():
-    items = [Achievement(0.0, "big_chord", 6), Achievement(4.0, "milestone", 10000)]
-    renderer = AchievementRenderer(1920, 1080, ACCENT, "de", items)
-    assert renderer.panel.width < 1920 * 0.6
-
-
-# --- boss fight ----------------------------------------------------------------------------
-
-
-def test_boss_overlay_warns_fights_and_is_defeated():
-    boss = BossFight(10.0, 18.0, "speed", 8.4, np.array([10.0 + k for k in range(8)]))
-    renderer = BossRenderer(WIDTH, HEIGHT, ACCENT, "de", boss)
-    assert renderer.state(5.0) is None and renderer.state(22.0) is None
-    assert renderer.state(8.0)[:2] == ("warning", 100)
-    assert renderer.state(13.5)[:2] == ("fight", 50)  # 4 of 8 hits
-    assert renderer.state(19.0)[:2] == ("defeated", 0)
-    full, half = as_image(renderer.render(10.3)), as_image(renderer.render(13.5))
-    assert glow(full) > glow(half)  # more lit HP segments
-    assert BossRenderer(WIDTH, HEIGHT, ACCENT, "de", None).render(12.0) == bytes(WIDTH * HEIGHT * 4)
-
-
 # --- circle of fifths ------------------------------------------------------------------------
 
 
@@ -228,26 +185,6 @@ def test_circle_overlay_trail_fingerprint_and_current_chord():
     assert before[0] is None and before[1] == () and not any(before[2])
     empty, playing = as_image(renderer.render_state(before)), as_image(renderer.render_state(renderer.state(2, 2.5)))
     assert glow(playing) > glow(empty) > 0  # the circle itself is always visible
-
-
-# --- bingo ----------------------------------------------------------------------------------
-
-
-def bingo_renderer() -> BingoRenderer:
-    fields = [BingoField("octave", 1.0), BingoField("pause", 2.0), BingoField("fast_run", 3.0)]
-    fields += [BingoField("deep_bass", None)] * 6
-    card = BingoCard(fields, [BingoLine((0, 1, 2), 3.0)])
-    return BingoRenderer(WIDTH, HEIGHT, ACCENT, "en", card)
-
-
-def test_bingo_overlay_ticks_fields_and_shows_bingo():
-    renderer = bingo_renderer()
-    ticked, lines, fresh, _, banner, _ = renderer.state(2.1)
-    assert ticked[:3] == (True, True, False) and lines == () and fresh == 1 and banner is None
-    ticked, lines, _, _, banner, _ = renderer.state(3.5)
-    assert lines == ((0, 1, 2),) and banner == "Bingo!"
-    assert renderer.state(7.0)[4] is None  # banner gone after a few seconds
-    assert glow(as_image(renderer.render(3.5))) > glow(as_image(renderer.render(0.5)))
 
 
 # --- Song Wrapped -----------------------------------------------------------------------------

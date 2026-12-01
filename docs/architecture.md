@@ -39,7 +39,7 @@
 4. Typ in `frontend/src/types/analysis.ts` spiegeln.
 5. Für ein Video: Renderer in `backend/app/video/` (Basis `neon_overlay.py`) anlegen und in `render.py` (`_FRAME_SOURCES`) sowie `options.py` als neue Art eintragen. Ein Video, das nicht so lang ist wie das Stück, gibt einen `FrameStream` mit eigener Bildanzahl zurück (siehe Song Wrapped).
 
-**Erweiterungspunkte ohne neues Modul:** Schriften und Leuchtstufen (`FONTS`, `GLOW_FACTORS` in `style.py`, gespiegelt in `frontend/src/utils/style.ts`), Boss-Faktoren (`FACTORS`), Bingo-Felder (`FIELDS`, `CARD`), Wrapped-Karten (`CARDS`), Akkordfolgen (`PROGRESSIONS`) und Achievements sind Listen, die sich um einen Eintrag erweitern lassen (siehe [Analyse](analysis.md)).
+**Erweiterungspunkte ohne neues Modul:** Schriften und Leuchtstufen (`FONTS`, `GLOW_FACTORS` in `style.py`, gespiegelt in `frontend/src/utils/style.ts`), Wrapped-Karten (`CARDS`) und Akkordfolgen (`PROGRESSIONS`) sind Listen, die sich um einen Eintrag erweitern lassen (siehe [Analyse](analysis.md)).
 
 ## Desktop-Anwendung und Docker
 
@@ -63,9 +63,6 @@ MidiAnalysis/
 │   │   │   ├── schemas.py         # Antwortmodelle (API-Vertrag)
 │   │   │   └── uploads.py         # Prüfung hochgeladener MIDI-Dateien
 │   │   ├── analysis/
-│   │   │   ├── achievements.py    # Achievements (Pop-ups)
-│   │   │   ├── bingo.py           # Tastatur-Bingo
-│   │   │   ├── boss_fight.py      # Schwierigkeit und Endgegner
 │   │   │   ├── chords.py          # Akkorderkennung
 │   │   │   ├── circle_of_fifths.py # Akkorde im Quintenzirkel
 │   │   │   ├── harmony.py         # Stufen und bekannte Akkordfolgen
@@ -80,10 +77,7 @@ MidiAnalysis/
 │   │   ├── services/
 │   │   │   └── analysis_service.py # führt alle Analysen aus
 │   │   ├── video/
-│   │   │   ├── achievement_renderer.py # Achievement-Pop-ups
 │   │   │   ├── assets/fonts/      # die sechs Schriften, je mit Lizenz (OFL)
-│   │   │   ├── bingo_renderer.py  # Bingo-Karte
-│   │   │   ├── boss_renderer.py   # Endgegner mit HP-Balken
 │   │   │   ├── chord_renderer.py  # Akkord-Overlay
 │   │   │   ├── circle_renderer.py # Quintenzirkel
 │   │   │   ├── encoder.py         # ffmpeg: ProRes 4444 / PNG-Sequenz
@@ -119,8 +113,8 @@ MidiAnalysis/
 │   │   │   ├── Logo.tsx           # Logo (Icon + Schriftzug)
 │   │   │   ├── preview/           # Overlay-Vorschau
 │   │   │   │   ├── OverlayPreview.tsx # Wiedergabe aller Overlays
-│   │   │   │   ├── OverlayFields.tsx  # Text-Overlays und Achievement-Pop-up
-│   │   │   │   ├── GameFields.tsx     # Endgegner, Quintenzirkel, Bingo, Song Wrapped
+│   │   │   │   ├── OverlayFields.tsx  # Text-Overlays
+│   │   │   │   ├── GameFields.tsx     # Quintenzirkel und Song Wrapped
 │   │   │   │   ├── SpectrumCanvas.tsx
 │   │   │   │   └── HeatBar.tsx        # Heat-Balken
 │   │   │   └── VideoExport.tsx    # Export-Einstellungen und Jobs

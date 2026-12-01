@@ -92,6 +92,7 @@ h2 {
 }
 
 .app {
+  min-width: 0;
   max-width: 1600px;
   margin: 0 auto;
   padding: 24px 16px 48px;
@@ -284,6 +285,7 @@ h2 {
 .sidebar,
 .preview {
   min-width: 0;
+  overflow-x: clip;
 }
 
 .sidebar__tabs {
@@ -670,18 +672,8 @@ h2 {
   margin-top: 8px;
 }
 
-/* The achievement pop-up appears over the spectrum, like in the edited video. */
 .player__stage {
   position: relative;
-}
-
-.player__popup {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
 }
 
 .player__controls {
@@ -712,6 +704,7 @@ h2 {
 
 .export {
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -728,6 +721,7 @@ h2 {
 /* Two groups: what file is rendered (Video) and how the overlays look (Design) */
 .export__group {
   min-width: 0;
+  max-width: 100%;
   width: 100%;
   margin: 0 0 14px;
   padding: 10px 14px 14px;
@@ -746,8 +740,16 @@ h2 {
 
 .export__actions {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.export__actions > .button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .jobs {
@@ -942,51 +944,6 @@ h2 {
     0 0 calc(12px * var(--glow, 1)) var(--neon);
 }
 
-/* Achievement pop-up */
-.neon-panel > .neon-toast__title {
-  flex-direction: row;
-  width: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-  font-size: 1.75em;
-  font-weight: 800;
-  text-transform: uppercase;
-  text-shadow:
-    0 0 calc(3px * var(--glow, 1)) var(--neon),
-    0 0 calc(12px * var(--glow, 1)) var(--neon),
-    0 0 calc(26px * var(--glow, 1)) color-mix(in srgb, var(--neon) 70%, transparent);
-}
-
-.neon-toast__title svg {
-  width: 0.85em;
-  height: 0.85em;
-  fill: var(--neon-core);
-  filter: drop-shadow(0 0 calc(4px * var(--glow, 1)) var(--neon)) drop-shadow(0 0 calc(10px * var(--glow, 1)) var(--neon));
-}
-
-/* Overlay that is hidden in the video at this moment (preview only) */
-.neon-idle {
-  opacity: 0.3;
-  filter: saturate(0.4);
-}
-
-/* Boss fight: HP bar (30 segments) and the blinking warning */
-.neon-meter--hp {
-  grid-template-columns: repeat(30, 1fr);
-  min-width: 260px;
-}
-
-.neon-blink {
-  animation: neon-blink 1s steps(1) infinite;
-}
-
-@keyframes neon-blink {
-  50% {
-    opacity: 0.35;
-  }
-}
-
 /* Circle of fifths */
 .circle {
   font-family: var(--overlay-font, "Orbitron"), system-ui, sans-serif;
@@ -1035,49 +992,6 @@ h2 {
   font-weight: 800;
   text-anchor: middle;
   filter: drop-shadow(0 0 calc(4px * var(--glow, 1)) var(--neon)) drop-shadow(0 0 calc(12px * var(--glow, 1)) var(--neon));
-}
-
-/* Keyboard bingo */
-.neon-panel > .bingo {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 6px 0 4px;
-}
-
-.bingo__cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 96px;
-  min-height: 44px;
-  padding: 4px 6px;
-  border: 1px solid color-mix(in srgb, var(--neon) 35%, transparent);
-  border-radius: 8px;
-  font-size: 0.6875em;
-  font-weight: 700;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: 0.45;
-}
-
-.bingo__cell--ticked {
-  border: 2px solid var(--neon-core);
-  background: color-mix(in srgb, var(--neon) 22%, transparent);
-  box-shadow: 0 0 calc(10px * var(--glow, 1)) color-mix(in srgb, var(--neon) 70%, transparent);
-  text-shadow: 0 0 calc(6px * var(--glow, 1)) var(--neon);
-  opacity: 1;
-}
-
-.bingo__cell--line {
-  box-shadow:
-    0 0 calc(10px * var(--glow, 1)) var(--neon),
-    inset 0 0 calc(12px * var(--glow, 1)) color-mix(in srgb, var(--neon) 45%, transparent);
-}
-
-.bingo__banner {
-  font-size: 1.75em;
-  text-transform: uppercase;
 }
 
 /* Song Wrapped */
