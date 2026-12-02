@@ -670,6 +670,14 @@ h2 {
   width: 100%;
 }
 
+.preview-overlay--hide-title > .neon-panel > .neon-label {
+  visibility: hidden;
+}
+
+.wrapped__title--hidden {
+  visibility: hidden;
+}
+
 .player__screen canvas + canvas,
 .player__stage + canvas,
 .player__stage + .preview-overlay {

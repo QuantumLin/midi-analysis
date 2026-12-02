@@ -38,9 +38,13 @@ def segment(name_root: int, start: float, end: float) -> ChordSegment:
 
 
 def test_options_validation():
+    defaults = VideoOptions.create("spectrum", "png", WIDTH, HEIGHT, 24, "#ffffff")
+    assert not defaults.show_grid
+    assert not defaults.show_title
+
     options = VideoOptions.create("spectrum", "prores", 1920, 1080, 30, "#4da3ff", True)
     assert options.color == (0x4D, 0xA3, 0xFF)
-    assert options.show_frame  # the frame is on unless switched off
+    assert not options.show_frame
     for bad in [(1921, 1080, 30, "#ffffff"), (1920, 1080, 29, "#ffffff"), (1920, 1080, 30, "red"), (100, 100, 30, "#ffffff")]:
         with pytest.raises(ValueError):
             VideoOptions.create("spectrum", "prores", *bad, True)
@@ -48,6 +52,24 @@ def test_options_validation():
     assert VideoOptions.create("chords", "png", WIDTH, HEIGHT, 24, "#ffffff", True, scale=0.5).scale == 0.5
     with pytest.raises(ValueError, match="Overlay size"):
         VideoOptions.create("chords", "png", WIDTH, HEIGHT, 24, "#ffffff", True, scale=1.01)
+
+
+def test_overlay_title_visibility_can_be_toggled(monkeypatch):
+    from app.video import neon_overlay
+
+    labels = []
+    original_draw_text = neon_overlay.draw_text
+
+    def record_draw_text(mask, center_x, baseline, label, size, weight, tracking=0):
+        labels.append(label)
+        return original_draw_text(mask, center_x, baseline, label, size, weight, tracking)
+
+    monkeypatch.setattr(neon_overlay, "draw_text", record_draw_text)
+    renderer = ChordRenderer(WIDTH, HEIGHT, WHITE, "en", ["C"])
+    renderer.set_show_title(False)
+    renderer.draw(("C", 1.0))
+
+    assert labels == ["C"]
 
 
 def test_overlay_scale_keeps_output_dimensions_and_centers_smaller_content():

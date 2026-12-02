@@ -7,9 +7,10 @@ import type { FontId, GlowLevel, OverlayDesign, VideoKind, VideoSettings } from 
 export const DEFAULT_OVERLAY_SCALE = 0.5;
 export const DEFAULT_OVERLAY_DESIGN: OverlayDesign = {
   color: "#00e5ff",
-  showGrid: true,
+  showGrid: false,
+  showTitle: false,
   spectrumStyle: "curve",
-  showFrame: true,
+  showFrame: false,
   font: "orbitron",
   glow: "normal",
   scale: DEFAULT_OVERLAY_SCALE,

@@ -272,11 +272,21 @@ export default function VideoExport({
           <label className="field field--checkbox">
             <input
               type="checkbox"
-              checked={design.showGrid}
-              onChange={(e) => updateDesign({ showGrid: e.target.checked })}
+              checked={design.showTitle}
+              onChange={(e) => updateDesign({ showTitle: e.target.checked })}
             />
-            <span>Grid &amp; Hz labels (spectrum)</span>
+            <span>Feature title</span>
           </label>
+          {(settings.designMode === "global" || designKind === "spectrum") && (
+            <label className="field field--checkbox">
+              <input
+                type="checkbox"
+                checked={design.showGrid}
+                onChange={(e) => updateDesign({ showGrid: e.target.checked })}
+              />
+              <span>Grid &amp; Hz labels</span>
+            </label>
+          )}
           {(settings.designMode === "global" || designKind === "spectrum") && (
             <div className="field">
               <span>Spectrum display</span>

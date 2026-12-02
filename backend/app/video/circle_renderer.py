@@ -91,6 +91,10 @@ class CircleRenderer(NeonOverlay):
         super().hide_frame()
         self.base = self._base_layer()  # the base layer contains the panel
 
+    def set_show_title(self, show_title: bool) -> None:
+        super().set_show_title(show_title)
+        self.base = self._base_layer()
+
     def state(self, step_index: int | None, time: float):
         """step_index: the chord shown at `time` (see render.chord_at), None = no chord now."""
         played = [s for s in self.steps if s.start <= time]

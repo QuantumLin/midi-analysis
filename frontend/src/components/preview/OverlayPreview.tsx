@@ -45,7 +45,7 @@ function ScaledOverlay({ kind, settings, children }: { kind: VideoKind; settings
   const design = overlayDesign(settings, kind);
   return (
     <div
-      className={`preview-overlay${design.showFrame ? "" : " preview-overlay--frameless"}${kind === "current_notes" ? " preview-overlay--current-notes" : ""}`}
+      className={`preview-overlay${design.showFrame ? "" : " preview-overlay--frameless"}${design.showTitle ? "" : " preview-overlay--hide-title"}${kind === "current_notes" ? " preview-overlay--current-notes" : ""}`}
       style={{ "--overlay-scale": design.scale, ...overlayStyle(design) } as CSSProperties}
     >
       {children}

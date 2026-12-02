@@ -142,7 +142,12 @@ export default function App() {
                   className="preview-overlay preview-overlay--wrapped"
                   style={{ "--overlay-scale": wrappedDesign.scale } as CSSProperties}
                 >
-                  <WrappedPreview cards={result.wrapped} color={wrappedDesign.color} language={videoSettings.language} />
+                  <WrappedPreview
+                    cards={result.wrapped}
+                    color={wrappedDesign.color}
+                    language={videoSettings.language}
+                    showTitle={wrappedDesign.showTitle}
+                  />
                 </div>
               </div>
             </section>

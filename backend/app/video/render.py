@@ -103,6 +103,7 @@ def _scale_frames(
 
 
 def _apply_frame(renderer: NeonOverlay, options: VideoOptions) -> None:
+    renderer.set_show_title(options.show_title)
     if not options.show_frame:
         renderer.hide_frame()
 
@@ -255,7 +256,9 @@ def _current_notes_frames(midi: MidiData, options: VideoOptions):
 
 def _wrapped_frames(midi: MidiData, options: VideoOptions) -> FrameStream:
     cards = wrapped_cards(collect_facts(midi), options.language)
-    renderer = WrappedRenderer(options.width, options.height, options.color, options.language, cards)
+    renderer = WrappedRenderer(
+        options.width, options.height, options.color, options.language, cards, options.show_title
+    )
     count = renderer.frame_count(options.fps)
     states = [renderer.state(i / options.fps) for i in range(count)]
     return FrameStream(count, _render_states(states, renderer.render_state))

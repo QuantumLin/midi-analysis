@@ -107,6 +107,7 @@ export type SpectrumStyle = "curve" | "centered_bars";
 export interface OverlayDesign {
   color: string;
   showGrid: boolean;
+  showTitle: boolean;
   spectrumStyle: SpectrumStyle;
   showFrame: boolean;
   font: FontId;

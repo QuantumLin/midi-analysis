@@ -33,7 +33,7 @@ class SpectrumRenderer:
         width: int,
         height: int,
         color: tuple[int, int, int],
-        show_grid: bool,
+        show_grid: bool = False,
         display_style: SpectrumStyle = "curve",
     ):
         if display_style not in ("curve", "centered_bars"):

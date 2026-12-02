@@ -70,10 +70,22 @@ export function CircleOfFifths({
   );
 }
 
-export function WrappedPreview({ cards, color, language }: { cards: WrappedCard[]; color: string; language: Language }) {
+export function WrappedPreview({
+  cards,
+  color,
+  language,
+  showTitle,
+}: {
+  cards: WrappedCard[];
+  color: string;
+  language: Language;
+  showTitle: boolean;
+}) {
   return (
     <div className="wrapped" style={neonStyle(color)}>
-      <span className="wrapped__title">{text("songWrapped", language)}</span>
+      <span className={`wrapped__title${showTitle ? "" : " wrapped__title--hidden"}`}>
+        {text("songWrapped", language)}
+      </span>
       <div className="wrapped__cards">
         {cards.map((card) => (
           <div key={card.id} className="neon-panel wrapped__card" style={neonStyle(color)}>

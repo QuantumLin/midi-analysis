@@ -38,8 +38,9 @@ async def create_video(
     height: Annotated[int, Form()] = 1080,
     fps: Annotated[int, Form()] = 30,
     color: Annotated[str, Form()] = "#ffffff",
-    show_grid: Annotated[bool, Form()] = True,
-    show_frame: Annotated[bool, Form()] = True,
+    show_grid: Annotated[bool, Form()] = False,
+    show_title: Annotated[bool, Form()] = False,
+    show_frame: Annotated[bool, Form()] = False,
     font: Annotated[FontId, Form()] = "orbitron",
     glow: Annotated[GlowLevel, Form()] = "normal",
     scale: Annotated[float, Form()] = 1.0,
@@ -48,7 +49,8 @@ async def create_video(
     data, file_name = await read_midi_upload(file)
     try:
         options = VideoOptions.create(
-            kind, format, width, height, fps, color, show_grid, "en", show_frame, font, glow, scale, spectrum_style
+            kind, format, width, height, fps, color, show_grid, "en", show_frame, font, glow, scale, spectrum_style,
+            show_title
         )
         job = await run_in_threadpool(jobs.submit, data, file_name, options)
     except (ValueError, MidiParseError) as exc:  # MidiParseError is a ValueError, listed for clarity
