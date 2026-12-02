@@ -120,13 +120,29 @@ def test_current_note_states_merge_octaves_and_follow_note_offs():
 
     states = current_note_states(midi, keys, fps=4)
 
-    assert states[0] == ((0,), True)
-    assert states[2] == ((0, 1), True)  # C and C in another octave remain a single note.
-    assert states[3] == ((0, 1), True)  # C and Db remain held after the first C is released.
-    assert states[4] == ((1, 2), False)  # C# spelling follows the key change; D starts at the same time.
-    assert pitch_class_name(states[4][0][0], states[4][1]) == "C#"
-    assert states[5] == ((2,), False)
+    assert tuple(pc for pc, _ in states[2][0]) == (0, 1)  # C in two octaves appears once.
+    assert tuple(pc for pc, _ in states[3][0]) == (0, 1)  # C and Db remain held after the first C releases.
+    assert tuple(pc for pc, _ in states[4][0]) == (1,)  # The C# spelling follows the key change.
+    assert pitch_class_name(states[4][0][0][0], states[4][1]) == "C#"
+    assert tuple(pc for pc, _ in states[5][0]) == (2,)
     assert states[-1] == ((), False)
+
+
+def test_current_note_states_fade_in_and_out():
+    midi = MidiData(notes=[Note(60, 90, 0.1, 0.5, 0, 0.5)], duration=0.8)
+    keys = KeyAnalysis(overall=None, segments=[])
+
+    states = current_note_states(midi, keys, fps=100)
+
+    assert states[10][0] == ()
+    assert states[11][0][0][1] == pytest.approx(0.25)
+    assert states[12][0][0][1] == pytest.approx(0.5)
+    assert states[14][0][0][1] == 1
+    assert states[46][0][0][1] == pytest.approx(1)
+    assert states[47][0][0][1] == pytest.approx(0.75)
+    assert states[48][0][0][1] == pytest.approx(0.5)
+    assert states[49][0][0][1] == pytest.approx(0.25)
+    assert states[50][0] == ()
 
 
 def test_current_notes_renderer_keeps_brackets_when_no_notes_are_active(monkeypatch):

@@ -916,6 +916,7 @@ h2 {
 .current-notes__slot {
   min-width: 0;
   color: var(--neon-core);
+  transition: opacity 30ms linear;
   white-space: nowrap;
 }
 
