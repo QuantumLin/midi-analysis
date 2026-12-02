@@ -15,6 +15,7 @@ Play, Pause und eine Zeitleiste spielen alle Overlays synchron ab. Anfangs ist n
 | Akkord | Der aktuelle Akkord, z. B. `C`, `Am7`, `G7`, `Cmaj7`, `Bm7b5` oder Umkehrungen wie `C/E`. |
 | Stufe | Der aktuelle Akkord als Stufe in der Tonart, z. B. „vi“ oder „V⁷“. Darunter die letzten vier Stufen als Kette („I – V – vi – IV“) und die Bezugstonart („in C-Dur“). Bei einer bekannten Akkordfolge erscheint ihr Name, z. B. „Die Pop-Formel ×2“. |
 | Quintenzirkel | Alle 12 Dur-Tonarten außen, die parallelen Moll-Tonarten innen. Der aktuelle Akkord leuchtet auf und steht groß in der Mitte, eine Leuchtspur verbindet die letzten Akkorde. Jede bisher besuchte Tonart glüht umso stärker, je öfter sie vorkam: Am Ende zeigt der Kreis den harmonischen „Fingerabdruck“ des Stücks. |
+| Aktuelle Noten | Zeigt die gerade gedrückten Tonklassen in festen chromatischen Positionen. Oktavverdopplungen erscheinen nur einmal; Vorzeichen richten sich nach der aktuellen Tonart. |
 | Frequenzspektrum | Ein Analyzer wie in einer DAW (z. B. ReaEQ in Reaper) von 20 Hz bis 20 kHz, logarithmisch, in dB. Die Darstellung lässt sich zwischen Kurve und 72 logarithmisch verteilten, zentrierten Strichen umschalten; die Spektrumberechnung bleibt gleich. |
 | Tasten-Heatmap | Ein leuchtender Balken über alle 88 Tasten, von A0 links bis C8 rechts. Die Farbintensität zeigt, wie oft eine Lage bisher gespielt wurde: von dunkel über die Neonfarbe bis weißglühend. Gerade gedrückte Tasten leuchten als heller Punkt auf. Striche markieren die Cs (C1–C8). |
 

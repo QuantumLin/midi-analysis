@@ -9,15 +9,16 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
 | Format | **ProRes 4444 `.mov`** mit Alpha-Kanal (Standard für Resolve) oder **PNG-Sequenz** als `.zip` |
 | Auflösung | 1280×720 bis 3840×2160 |
 | Bildrate | 24, 25, 30, 50, 60 fps |
-| Designmodus | Global für alle Overlays oder individuell pro Overlaytyp; Farbe, Schriftart, Glow, Rahmen, Raster und Größe werden entsprechend angewendet |
+| Designmodus | Global für alle Overlays oder individuell pro Overlaytyp; Farbe, Schriftart, Glow, Titel, Rahmen, Raster und Größe werden entsprechend angewendet |
 | Neonfarbe | Vorlagen (Cyan, Magenta, Lime, Orange, Violett, Gelb) oder eine eigene Farbe |
-| Raster | Spektrum mit Raster und Hz/dB-Beschriftung oder nur die Kurve |
-| Rahmen | Glas-Panel mit leuchtendem Rahmen um die Text- und Spiel-Overlays, oder nur der leuchtende Inhalt (Song Wrapped, Spektrum und Heatmap sind nicht betroffen) |
+| Titel | Feature-Titel standardmäßig ausgeblendet; optional einblendbar |
+| Raster | Spektrum standardmäßig ohne Raster und Hz/dB-Beschriftung; optional einblendbar |
+| Rahmen | Standardmäßig aus: nur der leuchtende Inhalt. Optional Glas-Panel mit Leuchtrahmen um Text- und Spiel-Overlays (Song Wrapped, Spektrum und Heatmap sind nicht betroffen) |
 | Schriftart | Orbitron (Neon-Tech, Standard), Montserrat (modern), Bebas Neue (fett, YouTube-Look), Playfair Display (elegant, klassisch), Press Start 2P (Retro-Pixel), Caveat (Handschrift) |
 | Leuchten | Dezent, Normal oder Stark: wie weit der Glow um Text, Pegel und Rahmen strahlt |
 | Overlay-Größe | 25–100 %, Standard 50 % |
 
-- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 8 Videos nacheinander.
+- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 9 Videos nacheinander.
 - **Rendern:** Es läuft im Hintergrund mit Fortschrittsanzeige. Fertige Dateien werden nach 60 Minuten gelöscht (einstellbar, siehe [Entwicklung](development.md#konfiguration)).
 
 ## Gestaltung
@@ -26,6 +27,7 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
 - **Effekte:**
   - **Akkordwechsel:** Das Akkord- und das Stufenfeld blitzen kurz auf.
   - **Noten/s:** Ein LED-Pegel zeigt die aktuelle Geschwindigkeit relativ zum Höchstwert des Stücks.
+  - **Aktuelle Noten:** Die gerade gedrückten Noten erscheinen an festen Positionen, Oktavverdopplungen werden zusammengefasst.
   - **Rekord, Modulation, Akkordfolge:** Das Feld leuchtet 2–4 s lang stärker.
   - **Quintenzirkel:** Immer sichtbar. Ein neuer Akkord blitzt auf.
 - **Song Wrapped:** Das einzige Video, das nicht so lang ist wie das Stück: Titel, dann eine Karte pro Sekunde, 4 s Standbild, Ausblenden.

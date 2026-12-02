@@ -34,11 +34,14 @@ COLUMNS = 2
 
 
 class WrappedRenderer:
-    def __init__(self, width: int, height: int, color: Color, language: Language, cards: list[WrappedCard]):
+    def __init__(
+        self, width: int, height: int, color: Color, language: Language, cards: list[WrappedCard], show_title: bool = True
+    ):
         self.frame_width, self.frame_height = width, height
         self.color = color
         self.language = language
         self.cards = cards
+        self.show_title = show_title
         u = height / 1080
         self.u = u
         self.card_width, self.card_height, self.gap = round(620 * u), round(150 * u), round(28 * u)
@@ -88,7 +91,7 @@ class WrappedRenderer:
             return self.empty
         title_opacity, scales, opacity = state
         canvas = Image.new("RGBA", self.size, (0, 0, 0, 0))
-        if title_opacity > 0:
+        if self.show_title and title_opacity > 0:
             mask = Image.new("L", self.size)
             draw_text(mask, self.size[0] / 2, self.card_margin + self.title_size * 0.8,
                       text("song_wrapped", self.language).upper(), self.title_size, VALUE_WEIGHT, 0.06)  # fmt: skip

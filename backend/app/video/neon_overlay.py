@@ -22,6 +22,7 @@ class NeonOverlay:
     def __init__(self, frame_width: int, frame_height: int, color: Color, content_width: float, content_height: float):
         self.frame_width, self.frame_height = frame_width, frame_height
         self.color = color
+        self.show_title = True
         u = frame_height / 1080
         self.u = u
         self.label_size = max(8, round(28 * u))
@@ -69,6 +70,9 @@ class NeonOverlay:
         The canvas keeps its size, so the layout stays the same."""
         self.panel = Image.new("RGBA", self.panel.size, (0, 0, 0, 0))
 
+    def set_show_title(self, show_title: bool) -> None:
+        self.show_title = show_title
+
     # Drawing helpers.
     def new_canvas(self) -> Image.Image:
         return self.panel.copy()
@@ -80,10 +84,11 @@ class NeonOverlay:
                     label_accent: bool = False) -> float:  # fmt: skip
         """Label + big value (None: the subclass draws the value); returns the value's baseline."""
         label_baseline = self.top + self.label_size * 0.8
-        mask = self.new_mask()
-        draw_text(mask, self.center_x, label_baseline, label.upper(), self.label_size, LABEL_WEIGHT, LABEL_TRACKING)
-        add_neon(canvas, mask, self.color, radius=self.label_size * 0.5,
-                 strength=strength if label_accent else 0.35, core_alpha=1.0 if label_accent else 0.8)  # fmt: skip
+        if self.show_title:
+            mask = self.new_mask()
+            draw_text(mask, self.center_x, label_baseline, label.upper(), self.label_size, LABEL_WEIGHT, LABEL_TRACKING)
+            add_neon(canvas, mask, self.color, radius=self.label_size * 0.5,
+                     strength=strength if label_accent else 0.35, core_alpha=1.0 if label_accent else 0.8)  # fmt: skip
 
         value_baseline = label_baseline + 22 * self.u + self.value_size * 0.78
         if value is None:

@@ -8,7 +8,7 @@ Das Backend stellt eine HTTP-API unter `/api` bereit. Das vollständige, automat
 | --- | --- | --- |
 | `GET` | `/api/health` | Health-Check |
 | `POST` | `/api/analysis` | MIDI-Datei analysieren (`multipart/form-data`, Feld `file`) |
-| `POST` | `/api/videos` | Video-Export starten (`file`, `kind`, `format`, `width`, `height`, `fps`, `color`, `show_grid`, `show_frame`, `font`, `glow`) → Job |
+| `POST` | `/api/videos` | Video-Export starten (`file`, `kind`, `format`, `width`, `height`, `fps`, `color`, `show_grid`, `show_title`, `show_frame`, `font`, `glow`) → Job |
 | `GET` | `/api/videos/{id}` | Status eines Jobs (`status`, `progress`) |
 | `GET` | `/api/videos/{id}/download` | Fertiges Video herunterladen |
 
@@ -38,13 +38,14 @@ Die Typen sind im Frontend in `frontend/src/types/analysis.ts` gespiegelt.
 
 | Parameter | Werte |
 | --- | --- |
-| `kind` | `spectrum`, `chords`, `key`, `note_rate`, `heatmap`, `harmony`, `circle`, `wrapped` |
+| `kind` | `spectrum`, `chords`, `key`, `note_rate`, `heatmap`, `harmony`, `circle`, `current_notes`, `wrapped` |
 | `format` | `prores` (Standard) oder `png` |
 | `width` × `height` | 320×180 bis 3840×2160, gerade Zahlen |
 | `fps` | 24, 25, 30, 50, 60 |
 | `color` | Hex-Farbe wie `#00e5ff` |
-| `show_grid` | nur Spektrum: Raster und Beschriftung |
-| `show_frame` | Glas-Panel mit Rahmen um Text- und Spiel-Overlays (Standard `true`) |
+| `show_grid` | nur Spektrum: Raster und Hz/dB-Beschriftung; Standard: `false` |
+| `show_title` | Feature-Titel ein-/ausblenden; Standard: `false` |
+| `show_frame` | Glas-Panel mit Rahmen um Text- und Spiel-Overlays (Standard `false`) |
 | `font` | `orbitron` (Standard), `montserrat`, `bebas`, `playfair`, `pixel`, `handwriting` |
 | `glow` | `subtle`, `normal` (Standard), `strong` |
 | `scale` | Overlay size from `0.25` to `1.0`; `1.0` is original size (API default) |

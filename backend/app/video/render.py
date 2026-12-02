@@ -20,6 +20,7 @@ from app.analysis.spectrum import compute_spectrum
 from app.midi.models import MidiData
 from app.video.chord_renderer import ChordRenderer
 from app.video.circle_renderer import CircleRenderer
+from app.video.current_notes_renderer import CurrentNotesRenderer, current_note_states
 from app.video.encoder import VideoEncoder
 from app.video.harmony_renderer import HarmonyRenderer
 from app.video.heatmap_renderer import HeatmapRenderer
@@ -102,6 +103,7 @@ def _scale_frames(
 
 
 def _apply_frame(renderer: NeonOverlay, options: VideoOptions) -> None:
+    renderer.set_show_title(options.show_title)
     if not options.show_frame:
         renderer.hide_frame()
 
@@ -244,9 +246,19 @@ def _circle_frames(midi: MidiData, options: VideoOptions):
     yield from _render_states(states, renderer.render_state)
 
 
+def _current_notes_frames(midi: MidiData, options: VideoOptions):
+    keys = detect_keys(midi)
+    renderer = CurrentNotesRenderer(options.width, options.height, options.color, options.language)
+    _apply_frame(renderer, options)
+    states = current_note_states(midi, keys, options.fps)
+    yield from _render_states(states, renderer.render_state)
+
+
 def _wrapped_frames(midi: MidiData, options: VideoOptions) -> FrameStream:
     cards = wrapped_cards(collect_facts(midi), options.language)
-    renderer = WrappedRenderer(options.width, options.height, options.color, options.language, cards)
+    renderer = WrappedRenderer(
+        options.width, options.height, options.color, options.language, cards, options.show_title
+    )
     count = renderer.frame_count(options.fps)
     states = [renderer.state(i / options.fps) for i in range(count)]
     return FrameStream(count, _render_states(states, renderer.render_state))
@@ -274,5 +286,6 @@ _FRAME_SOURCES = {
     "heatmap": _heatmap_frames,
     "harmony": _harmony_frames,
     "circle": _circle_frames,
+    "current_notes": _current_notes_frames,
     "wrapped": _wrapped_frames,
 }

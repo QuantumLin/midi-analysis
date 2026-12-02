@@ -32,3 +32,18 @@ export function keyName(key: MusicalKey, language: Language): string {
   return `${tonic} ${key.mode}`;
 }
 
+const SHARP_PITCH_CLASSES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const FLAT_PITCH_CLASSES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+
+export function pitchClassName(pitchClass: number, preferFlats: boolean): string {
+  const names = preferFlats ? FLAT_PITCH_CLASSES : SHARP_PITCH_CLASSES;
+  return displayAccidentals(names[pitchClass % 12]);
+}
+
+export function prefersFlats(key: MusicalKey | null): boolean {
+  if (!key) return false;
+  return key.mode === "major"
+    ? ["Db", "Eb", "F", "Ab", "Bb"].includes(key.tonic)
+    : ["C", "D", "Eb", "F", "G", "Bb"].includes(key.tonic);
+}
+
