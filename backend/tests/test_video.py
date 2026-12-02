@@ -9,10 +9,14 @@ from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
 from app.analysis.chords import ChordMatch, ChordSegment
+from app.analysis.key import Key, KeyAnalysis, KeySegment
 from app.analysis.spectrum import MIN_DB, log_frequencies
 from app.main import app
+from app.midi.models import MidiData, Note
 from app.midi.parser import parse_midi
+from app.midi.pitch import pitch_class_name
 from app.video.chord_renderer import ChordRenderer
+from app.video.current_notes_renderer import CurrentNotesRenderer, current_note_states
 from app.video.options import VideoOptions
 from app.video.render import _scale_frame, chord_at, render_video
 from app.video.spectrum_renderer import BAR_COUNT, BAR_WIDTH_RATIO, SpectrumRenderer
@@ -75,6 +79,50 @@ def test_chord_at_holds_through_short_gaps_only():
     assert name(2.7) == "G"
     assert name(4.9) == "G"  # held 2 s after the last chord ...
     assert name(5.1) is None  # ... then hidden
+
+
+def test_current_note_states_merge_octaves_and_follow_note_offs():
+    midi = MidiData(
+        notes=[
+            Note(60, 90, 0.0, 0.75, 0, 0.75),
+            Note(72, 90, 0.25, 1.0, 1, 1.0),
+            Note(61, 90, 0.25, 1.25, 0, 1.25),
+            Note(62, 90, 1.0, 1.5, 0, 1.5),
+        ],
+        duration=1.5,
+    )
+    keys = KeyAnalysis(
+        overall=Key(2, "minor"),
+        segments=[KeySegment(0.0, 1.0, Key(2, "minor")), KeySegment(1.0, 1.5, Key(9, "major"))],
+    )
+
+    states = current_note_states(midi, keys, fps=4)
+
+    assert states[0] == ((0,), True)
+    assert states[2] == ((0, 1), True)  # C and C in another octave remain a single note.
+    assert states[3] == ((0, 1), True)  # C and Db remain held after the first C is released.
+    assert states[4] == ((1, 2), False)  # C# spelling follows the key change; D starts at the same time.
+    assert pitch_class_name(states[4][0][0], states[4][1]) == "C#"
+    assert states[5] == ((2,), False)
+    assert states[-1] == ((), False)
+
+
+def test_current_notes_renderer_keeps_brackets_when_no_notes_are_active(monkeypatch):
+    from app.video import current_notes_renderer
+
+    labels = []
+    original_draw_text = current_notes_renderer.draw_text
+
+    def record_draw_text(mask, center_x, baseline, label, size, weight, tracking=0):
+        labels.append(label)
+        return original_draw_text(mask, center_x, baseline, label, size, weight, tracking)
+
+    monkeypatch.setattr(current_notes_renderer, "draw_text", record_draw_text)
+    renderer = CurrentNotesRenderer(WIDTH, HEIGHT, WHITE, "en")
+
+    renderer.draw(((), False))
+
+    assert labels[-2:] == ["[", "]"]
 
 
 # --- frame renderers -----------------------------------------------------------------
@@ -190,7 +238,7 @@ def test_render_wrapped_has_its_own_length(tmp_path):
     assert progress[-1] == 1.0
 
 
-@pytest.mark.parametrize("kind", ["chords", "key", "note_rate", "harmony", "circle"])
+@pytest.mark.parametrize("kind", ["chords", "key", "note_rate", "harmony", "circle", "current_notes"])
 def test_frame_can_be_switched_off(kind):
     """Without the frame the glass panel and border disappear, the glowing content stays."""
     from app.video.render import _FRAME_SOURCES

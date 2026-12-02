@@ -17,7 +17,7 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
 | Leuchten | Dezent, Normal oder Stark: wie weit der Glow um Text, Pegel und Rahmen strahlt |
 | Overlay-Größe | 25–100 %, Standard 50 % |
 
-- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 8 Videos nacheinander.
+- **Einzeln oder alle:** Jede Videoart hat einen eigenen Button. „Alle erstellen“ rendert alle 9 Videos nacheinander.
 - **Rendern:** Es läuft im Hintergrund mit Fortschrittsanzeige. Fertige Dateien werden nach 60 Minuten gelöscht (einstellbar, siehe [Entwicklung](development.md#konfiguration)).
 
 ## Gestaltung
@@ -26,6 +26,7 @@ Jedes Overlay wird als eigenes Video mit transparentem Hintergrund gerendert, da
 - **Effekte:**
   - **Akkordwechsel:** Das Akkord- und das Stufenfeld blitzen kurz auf.
   - **Noten/s:** Ein LED-Pegel zeigt die aktuelle Geschwindigkeit relativ zum Höchstwert des Stücks.
+  - **Aktuelle Noten:** Die gerade gedrückten Noten erscheinen an festen Positionen, Oktavverdopplungen werden zusammengefasst.
   - **Rekord, Modulation, Akkordfolge:** Das Feld leuchtet 2–4 s lang stärker.
   - **Quintenzirkel:** Immer sichtbar. Ein neuer Akkord blitzt auf.
 - **Song Wrapped:** Das einzige Video, das nicht so lang ist wie das Stück: Titel, dann eine Karte pro Sekunde, 4 s Standbild, Ausblenden.

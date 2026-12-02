@@ -80,6 +80,7 @@ MidiAnalysis/
 │   │   │   ├── assets/fonts/      # die sechs Schriften, je mit Lizenz (OFL)
 │   │   │   ├── chord_renderer.py  # Akkord-Overlay
 │   │   │   ├── circle_renderer.py # Quintenzirkel
+│   │   │   ├── current_notes_renderer.py # aktuell gedrückte Tonklassen
 │   │   │   ├── encoder.py         # ffmpeg: ProRes 4444 / PNG-Sequenz
 │   │   │   ├── fonts.py           # gewählte Schrift + Ersatzschrift für ♯ ♭ →
 │   │   │   ├── harmony_renderer.py # Stufen-Overlay
@@ -116,6 +117,7 @@ MidiAnalysis/
 │   │   │   │   ├── OverlayFields.tsx  # Text-Overlays
 │   │   │   │   ├── GameFields.tsx     # Quintenzirkel und Song Wrapped
 │   │   │   │   ├── SpectrumCanvas.tsx
+│   │   │   │   ├── CurrentNotes.tsx
 │   │   │   │   └── HeatBar.tsx        # Heat-Balken
 │   │   │   └── VideoExport.tsx    # Export-Einstellungen und Jobs
 │   │   ├── assets/fonts/          # dieselben sechs Schriften für die Vorschau

@@ -14,6 +14,7 @@ _TEXTS: dict[str, dict[Language, str]] = {
     "degree": {"de": "Stufe", "en": "Degree"},
     "in_key": {"de": "in", "en": "in"},
     "circle_of_fifths": {"de": "Quintenzirkel", "en": "Circle of fifths"},
+    "current_notes": {"de": "Aktuelle Noten", "en": "Current notes"},
     "song_wrapped": {"de": "Song Wrapped", "en": "Song Wrapped"},
 }
 

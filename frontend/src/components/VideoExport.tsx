@@ -22,6 +22,7 @@ const KIND_LABELS: Record<VideoKind, string> = {
   chords: "Chord",
   harmony: "Degrees",
   circle: "Circle of fifths",
+  current_notes: "Current notes",
   wrapped: "Song Wrapped",
   spectrum: "Frequency spectrum",
   heatmap: "Key heatmap",

@@ -666,6 +666,10 @@ h2 {
   width: 100%;
 }
 
+.preview-overlay--current-notes {
+  width: 100%;
+}
+
 .player__screen canvas + canvas,
 .player__stage + canvas,
 .player__stage + .preview-overlay {
@@ -873,6 +877,46 @@ h2 {
     0 0 calc(3px * var(--glow, 1)) var(--neon),
     0 0 calc(12px * var(--glow, 1)) var(--neon),
     0 0 calc(28px * var(--glow, 1)) color-mix(in srgb, var(--neon) 70%, transparent);
+}
+
+.current-notes {
+  width: min(100%, 1100px);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px 18px 16px;
+  white-space: nowrap;
+  container-type: inline-size;
+}
+
+.current-notes__row {
+  display: grid !important;
+  grid-template-columns: 0.6em repeat(12, minmax(0, 1fr)) 0.6em;
+  width: 100%;
+  margin-top: 8px;
+  font-size: clamp(0.75rem, 3.2vw, 2rem);
+  font-size: clamp(0.75rem, 5cqi, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 0 calc(3px * var(--glow, 1)) var(--neon),
+    0 0 calc(12px * var(--glow, 1)) var(--neon),
+    0 0 calc(24px * var(--glow, 1)) color-mix(in srgb, var(--neon) 70%, transparent);
+}
+
+.current-notes__slot {
+  min-width: 0;
+  color: var(--neon-core);
+  white-space: nowrap;
+}
+
+.current-notes__bracket {
+  color: var(--neon-core);
+}
+
+.current-notes__slot--accidental {
+  font-size: 0.78em;
 }
 
 /* Chord change / record / modulation: a short, bright flash that fades out. */

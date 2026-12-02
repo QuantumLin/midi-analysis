@@ -38,7 +38,7 @@ Die Typen sind im Frontend in `frontend/src/types/analysis.ts` gespiegelt.
 
 | Parameter | Werte |
 | --- | --- |
-| `kind` | `spectrum`, `chords`, `key`, `note_rate`, `heatmap`, `harmony`, `circle`, `wrapped` |
+| `kind` | `spectrum`, `chords`, `key`, `note_rate`, `heatmap`, `harmony`, `circle`, `current_notes`, `wrapped` |
 | `format` | `prores` (Standard) oder `png` |
 | `width` × `height` | 320×180 bis 3840×2160, gerade Zahlen |
 | `fps` | 24, 25, 30, 50, 60 |

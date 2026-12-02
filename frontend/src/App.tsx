@@ -20,6 +20,7 @@ const DEFAULT_FEATURE_DESIGNS: Record<VideoKind, typeof DEFAULT_OVERLAY_DESIGN> 
   heatmap: { ...DEFAULT_OVERLAY_DESIGN },
   harmony: { ...DEFAULT_OVERLAY_DESIGN },
   circle: { ...DEFAULT_OVERLAY_DESIGN },
+  current_notes: { ...DEFAULT_OVERLAY_DESIGN },
   wrapped: { ...DEFAULT_OVERLAY_DESIGN },
 };
 

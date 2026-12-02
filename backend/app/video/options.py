@@ -6,7 +6,7 @@ from typing import Literal
 
 from app.video.style import FontId, GlowLevel
 
-VideoKind = Literal["spectrum", "chords", "key", "note_rate", "heatmap", "harmony", "circle", "wrapped"]
+VideoKind = Literal["spectrum", "chords", "key", "note_rate", "heatmap", "harmony", "circle", "current_notes", "wrapped"]
 VideoFormat = Literal["prores", "png"]
 Language = Literal["de", "en"]
 SpectrumStyle = Literal["curve", "centered_bars"]

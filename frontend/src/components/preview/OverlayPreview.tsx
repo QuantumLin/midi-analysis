@@ -10,6 +10,7 @@ import { chainBefore, progressionAt } from "../../utils/harmony";
 import { formatTime } from "../../utils/format";
 import { keySegmentAt, noteRateAt, runningMax } from "../../utils/stats";
 import { CircleOfFifths } from "./GameFields";
+import CurrentNotes from "./CurrentNotes";
 import HeatBar from "./HeatBar";
 import {
   ChordField,
@@ -35,6 +36,7 @@ const PREVIEW_FEATURES: { kind: VideoKind; label: string }[] = [
   { kind: "chords", label: "Chord" },
   { kind: "harmony", label: "Degrees" },
   { kind: "circle", label: "Circle of fifths" },
+  { kind: "current_notes", label: "Current notes" },
   { kind: "heatmap", label: "Key heatmap" },
   { kind: "wrapped", label: "Song Wrapped" },
 ];
@@ -43,7 +45,7 @@ function ScaledOverlay({ kind, settings, children }: { kind: VideoKind; settings
   const design = overlayDesign(settings, kind);
   return (
     <div
-      className={`preview-overlay${design.showFrame ? "" : " preview-overlay--frameless"}`}
+      className={`preview-overlay${design.showFrame ? "" : " preview-overlay--frameless"}${kind === "current_notes" ? " preview-overlay--current-notes" : ""}`}
       style={{ "--overlay-scale": design.scale, ...overlayStyle(design) } as CSSProperties}
     >
       {children}
@@ -71,13 +73,15 @@ export default function OverlayPreview({ result, settings, wrappedVisible, onWra
     showFeature("note_rate") ||
     showFeature("key") ||
     showFeature("chords") ||
-    showFeature("harmony");
+    showFeature("harmony") ||
+    showFeature("current_notes");
   const showCircle = showFeature("circle");
   const noteRateDesign = overlayDesign(settings, "note_rate");
   const keyDesign = overlayDesign(settings, "key");
   const chordDesign = overlayDesign(settings, "chords");
   const harmonyDesign = overlayDesign(settings, "harmony");
   const circleDesign = overlayDesign(settings, "circle");
+  const currentNotesDesign = overlayDesign(settings, "current_notes");
   const spectrumDesign = overlayDesign(settings, "spectrum");
   const heatmapDesign = overlayDesign(settings, "heatmap");
 
@@ -150,6 +154,16 @@ export default function OverlayPreview({ result, settings, wrappedVisible, onWra
                   progression={chord ? progressionAt(result.progressions, time) : null}
                   color={harmonyDesign.color}
                   language={language}
+                />
+              </ScaledOverlay>
+            )}
+            {showFeature("current_notes") && (
+              <ScaledOverlay kind="current_notes" settings={settings}>
+                <CurrentNotes
+                  notes={result.notes}
+                  time={time}
+                  musicalKey={keySegmentAt(result.keys.segments, time)?.segment.key ?? result.keys.overall}
+                  color={currentNotesDesign.color}
                 />
               </ScaledOverlay>
             )}
